@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión · Sistema de Votación Puyana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="auth-eyebrow">Jurado de Votación</div>
+        <h1 class="auth-title">Inicio de sesión</h1>
+        <p class="auth-sub">Ingresa tus datos de usuario para continuar.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" autocomplete="username" placeholder="jperez">
+          </div>
+          <div class="field">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" autocomplete="current-password" placeholder="••••••••">
+            <div class="field-error" id="login-error">Usuario o contraseña incorrectos.</div>
+          </div>
+          <button type="submit" class="btn btn-primary">Ingresar</button>
+        </form>
+
+        <div class="auth-hint">
+          Cuenta de prueba: <strong>jperez</strong> / <strong>admin123</strong> (Administrador).
+          Puedes crear o editar cuentas desde <em>Configuración</em> una vez dentro.
+        </div>
+      </div>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-visual-content">
+        <div class="auth-visual-badge">JEP</div>
+        <h2>Colegio Técnico Industrial José Elías Puyana</h2>
+        <p>Plataforma institucional para la gestión y votación de procesos de elección estudiantil y de gobierno escolar.</p>
+      </div>
+    </div>
+  </div>
+
+<script src="js/db.js"></script>
+<script>
+  // si ya hay sesión activa, ir directo al dashboard
+  if(currentUser()){ window.location.href = "dashboard.html"; }
+
+  const form = document.getElementById("login-form");
+  const errorBox = document.getElementById("login-error");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const usuario = document.getElementById("usuario").value.trim();
+    const contrasena = document.getElementById("contrasena").value;
+    const db = DB();
+    const found = db.usuarios.find(u => u.usuario.toLowerCase() === usuario.toLowerCase() && u.contrasena === contrasena);
+    if(found){
+      setSession(found.id);
+      window.location.href = "dashboard.html";
+    } else {
+      errorBox.style.display = "block";
+    }
+  });
+</script>
+</body>
+</html>
